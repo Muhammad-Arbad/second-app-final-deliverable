@@ -191,15 +191,14 @@ class _LiveWallpapersPageState extends State<LiveWallpapersPage> {
   Widget build(BuildContext context) {
     return OurScaffold(
         appBarTitle: widget.bannerModel.bannerName,
-        scaffoldBody: StaggeredGridView.countBuilder(
-          staggeredTileBuilder: (index) =>
-              StaggeredTile.count(1, index.isEven ? 1.5 : 1),
+        scaffoldBody: MasonryGridView.count(
           controller: scrollController,
           scrollDirection: Axis.vertical,
           crossAxisCount: 2,
           itemCount: staticWallpapersDetails.length,
-          itemBuilder: (context, index) =>
-              singleCategory(context, staticWallpapersDetails[index], index),
+          itemBuilder: (context, index) => AspectRatio(
+            aspectRatio: index.isEven ? 1 / 1.5 : 1, // purane StaggeredTile.count(1, 1.5/1) jaisa
+            child: singleCategory(context, staticWallpapersDetails[index], index)),
         )
         // GridView.count(
         //   controller: scrollController,
@@ -524,11 +523,11 @@ class _LiveWallpapersPageState extends State<LiveWallpapersPage> {
   setLiveWallpaper(String path)async{
     String result;
     try {
-      result = await AsyncWallpaper.setLiveWallpaper(
-        // filePath: '/data/user/0/com.example.photo_frame_second/app_flutter/wal.mp4',
-        filePath: path,
+      result = await AsyncWallpaper.openLiveWallpaperPreview(VideoWallpaperRequest(
+        source: WallpaperSource.filePath(path),
         goToHome: true,
-      )
+      )).then((r) => r.status != WallpaperOperationStatus.failed &&
+          r.status != WallpaperOperationStatus.unsupported)
           ? 'Wallpaper set'
           : 'Failed to get wallpaper.';
     } on PlatformException {

@@ -32,7 +32,6 @@ class AppOpenAdManager {
     AppOpenAd.load(
       adUnitId: openAppAdUnitId,
       request: AdRequest(),
-      orientation: AppOpenAd.orientationPortrait,
       adLoadCallback: AppOpenAdLoadCallback(onAdLoaded: (ad) {
         //  _appOpenLoadTime = DateTime.now();
         _appOpenAd = ad;

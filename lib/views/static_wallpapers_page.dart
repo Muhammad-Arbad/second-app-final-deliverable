@@ -148,14 +148,15 @@ class _StaticWallpaperPageState extends State<StaticWallpaperPage> {
       OurScaffold(
       appBarTitle: widget.bannerModel.bannerName,
       scaffoldBody:
-      StaggeredGridView.countBuilder(
-        staggeredTileBuilder: (index)=>StaggeredTile.count(1,index.isEven?1.5:1),
+      MasonryGridView.count(
         controller: scrollController,
         scrollDirection: Axis.vertical,
         crossAxisCount: 2,
 
         itemCount: staticWallpapersDetails.length,
-        itemBuilder: (context,index)=>singleCategory(context, staticWallpapersDetails[index], index),
+        itemBuilder: (context, index) => AspectRatio(
+            aspectRatio: index.isEven ? 1 / 1.5 : 1, // purane StaggeredTile.count(1, 1.5/1) jaisa
+            child: singleCategory(context, staticWallpapersDetails[index], index)),
       )
       // GridView.count(
       //   controller: scrollController,

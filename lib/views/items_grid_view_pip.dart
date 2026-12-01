@@ -195,7 +195,7 @@ class _PipItemsGridViewState extends State<PipItemsGridView> {
     });
 
     setState(() {});
-    bool result = await InternetConnectionChecker().hasConnection;
+    bool result = await InternetConnectionChecker.instance.hasConnection;
     if (result) {
       loadFramesFromCloud();
     }
@@ -629,7 +629,7 @@ class _PipItemsGridViewState extends State<PipItemsGridView> {
                             onPressed: () async {
                               Navigator.pop(context);
 
-                              if (await InternetConnectionChecker()
+                              if (await InternetConnectionChecker.instance
                                   .hasConnection) {
                                 downloadSingleFrame(index, imageNames);
                                 // downloadSingleFrame(index, imageNames);
@@ -714,7 +714,7 @@ class NetworkConnectivity {
   final _controller = StreamController.broadcast();
   Stream get myStream => _controller.stream;
   void initialise() async {
-    ConnectivityResult result = await _networkConnectivity.checkConnectivity();
+    List<ConnectivityResult> result = await _networkConnectivity.checkConnectivity();
     _checkStatus(result);
     _networkConnectivity.onConnectivityChanged.listen((result) {
       // print(result);
@@ -722,7 +722,7 @@ class NetworkConnectivity {
     });
   }
 
-  void _checkStatus(ConnectivityResult result) async {
+  void _checkStatus(List<ConnectivityResult> result) async {
     bool isOnline = false;
     try {
       final result = await InternetAddress.lookup('example.com');
@@ -730,7 +730,7 @@ class NetworkConnectivity {
     } on SocketException catch (_) {
       isOnline = false;
     }
-    _controller.sink.add({result: isOnline});
+    _controller.sink.add({result.isNotEmpty ? result.first : ConnectivityResult.none: isOnline});
   }
 
   void disposeStream() => _controller.close();

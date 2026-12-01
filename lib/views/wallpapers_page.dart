@@ -22,15 +22,16 @@ class _WallpapersPageState extends State<WallpapersPage> {
     return OurScaffold(
       appBarTitle: "Wallpapers",
       scaffoldBody: Container(
-        child: StaggeredGridView.countBuilder(
-          staggeredTileBuilder: (index)=>StaggeredTile.count(1,index.isEven?1.5:1),
+        child: MasonryGridView.count(
           controller: scrollController,
           scrollDirection: Axis.vertical,
           crossAxisCount: 2,
           // mainAxisSpacing: 10,
           // childAspectRatio: 1.5,
           itemCount: GlobalItems().framesBannerList.length,
-          itemBuilder: (context,index)=>singleWallpaperView(GlobalItems().framesBannerList[index], context,index),
+          itemBuilder: (context, index) => AspectRatio(
+            aspectRatio: index.isEven ? 1 / 1.5 : 1, // purane StaggeredTile.count(1, 1.5/1) jaisa
+            child: singleWallpaperView(GlobalItems().framesBannerList[index], context,index)),
         ),
       ),
     );

@@ -135,7 +135,7 @@ class _SingleViewMyStuffState extends State<SingleViewMyStuff> {
   }
 
   void shareImage() async {
-    await Share.shareFiles([widget.imageNames]);
+    await SharePlus.instance.share(ShareParams(files: [XFile(widget.imageNames)]));
   }
 
   void deleteImage() async{

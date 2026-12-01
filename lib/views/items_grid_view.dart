@@ -222,7 +222,7 @@ class _ItemsGridViewState extends State<ItemsGridView> {
 
     setState(() {});
 
-    bool result = await InternetConnectionChecker().hasConnection;
+    bool result = await InternetConnectionChecker.instance.hasConnection;
     if (result) {
       loadFramesFromCloud();
     }
@@ -880,7 +880,7 @@ class _ItemsGridViewState extends State<ItemsGridView> {
                             onPressed: () async {
                               Navigator.pop(context);
 
-                              if (await InternetConnectionChecker()
+                              if (await InternetConnectionChecker.instance
                                   .hasConnection) {
                                 downloadSingleFrame(index, imageNames);
                               } else {

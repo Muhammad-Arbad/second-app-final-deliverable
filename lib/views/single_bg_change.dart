@@ -12,7 +12,7 @@ import 'dart:ui' as ui;
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:gallery_saver/gallery_saver.dart';
+import 'package:gal/gal.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:photo_frame_second/ad_mobs_service/ad_mob_service.dart';
@@ -674,9 +674,9 @@ class _SingleBgChangeState extends State<SingleBgChange> {
       await capturedFile.writeAsBytes(pngBytes);
       print("Captured Path" + capturedFile.path);
 
-      await GallerySaver.saveImage(capturedFile.path,
-              albumName: widget.frameCategoryName, toDcim: true)
-          //await GallerySaver.saveImage(capturedFile.path)
+      // gallery_saver band ho chuka — ab gal (fail pe exception deta hai)
+      await Gal.putImage(capturedFile.path, album: widget.frameCategoryName)
+          .then((_) => true, onError: (_) => false)
           .then((value) {
         if (value == true) {
           Fluttertoast.showToast(

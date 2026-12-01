@@ -117,7 +117,8 @@ class Shapes {
 
       case ShapeType.Heart:
         return drawHeart();
-
+      default:
+        return null;
     }
   }
 

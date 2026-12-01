@@ -98,7 +98,7 @@ Future<dynamic> showModal(BuildContext context, bool isAdLoaded,
                                 width: MediaQuery.of(context).size.width * .85,
                                 child: Icon(
                                   isAdLoaded == true
-                                      ? FontAwesomeIcons.award
+                                      ? FontAwesomeIcons.award.data
                                       : Icons.download,
                                   color: Colors.white,
                                   size: 110,

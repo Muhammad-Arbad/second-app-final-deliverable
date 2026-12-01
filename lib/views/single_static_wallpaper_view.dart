@@ -44,9 +44,9 @@ class _SingleStaticWallpaperViewState extends State<SingleStaticWallpaperView> {
               right: 100,
               child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    primary: Colors.blueGrey,
+                    backgroundColor: Colors.blueGrey,
                     padding: EdgeInsets.all(18),
-                    onPrimary: Colors.white,
+                    foregroundColor: Colors.white,
                     elevation: 3,
                     shape: const RoundedRectangleBorder(
                         // borderRadius: BorderRadius.only(
@@ -62,13 +62,13 @@ class _SingleStaticWallpaperViewState extends State<SingleStaticWallpaperView> {
                   builder: (BuildContext context) => dialogBox(
                     home: (){
                       Navigator.pop(context);
-                      setLiveWallpaper(AsyncWallpaper.HOME_SCREEN);},
+                      setLiveWallpaper(WallpaperTarget.home);},
                     lock: (){
                       Navigator.pop(context);
-                      setLiveWallpaper(AsyncWallpaper.LOCK_SCREEN);},
+                      setLiveWallpaper(WallpaperTarget.lock);},
                     both: (){
                       Navigator.pop(context);
-                      setLiveWallpaper(AsyncWallpaper.BOTH_SCREENS);},
+                      setLiveWallpaper(WallpaperTarget.both);},
                   ),
                 );
                     // setLiveWallpaper();
@@ -84,7 +84,7 @@ class _SingleStaticWallpaperViewState extends State<SingleStaticWallpaperView> {
     );
   }
 
-  void setLiveWallpaper(int homeLockBoth) async {
+  void setLiveWallpaper(WallpaperTarget homeLockBoth) async {
 
     String result;
     String path = widget.wallpaperDetail.path;
@@ -106,11 +106,12 @@ class _SingleStaticWallpaperViewState extends State<SingleStaticWallpaperView> {
       });
 
       try {
-        result = await AsyncWallpaper.setWallpaperFromFile(
-          filePath: path,
-          wallpaperLocation: homeLockBoth,
+        result = await AsyncWallpaper.setWallpaper(WallpaperRequest(
+          target: homeLockBoth,
+          sourceType: WallpaperSourceType.file,
+          source: path,
           goToHome: true,
-        )
+        )).then((r) => r.isSuccess)
             ? 'Wallpaper set'
             : 'Failed to get wallpaper.';
       } on PlatformException {
@@ -156,11 +157,12 @@ class _SingleStaticWallpaperViewState extends State<SingleStaticWallpaperView> {
         });
 
         try {
-          result = await AsyncWallpaper.setWallpaperFromFile(
-            filePath: path,
-            wallpaperLocation: homeLockBoth,
-            goToHome: true,
-          )
+          result = await AsyncWallpaper.setWallpaper(WallpaperRequest(
+          target: homeLockBoth,
+          sourceType: WallpaperSourceType.file,
+          source: path,
+          goToHome: true,
+        )).then((r) => r.isSuccess)
               ? 'Wallpaper set'
               : 'Failed to get wallpaper.';
         } on PlatformException {
