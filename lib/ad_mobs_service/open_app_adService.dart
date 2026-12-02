@@ -1,6 +1,6 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:photo_frame_second/ad_mobs_service/ad_mob_service.dart';
 import 'package:photo_frame_second/views/home_page.dart';
 
 class AppOpenAdManager {
@@ -14,15 +14,8 @@ class AppOpenAdManager {
   /// Keep track of load time so we don't show an expired ad.
   DateTime? _appOpenLoadTime;
 
-  static String get openAppAdUnitId {
-    if (Platform.isAndroid) {
-      return 'ca-app-pub-3398262524144530/6358812600';
-    } else if (Platform.isIOS) {
-      return '<YOUR_IOS_BANNER_AD_UNIT_ID>';
-    } else {
-      throw UnsupportedError('Unsupported platform');
-    }
-  }
+  // Test/live switch AdMobService.useTestAds se hota hai
+  static String get openAppAdUnitId => AdMobService.openAppAdUnitId;
 
   AppOpenAd? _appOpenAd;
   bool _isShowingAd = false;
