@@ -31,6 +31,8 @@ class _HomePageState extends State<HomePage> {
 
   // final nativeAdController = NativeAdmobController();
   NativeAd? nativeAd, nativeAd1;
+  bool isNativeAdLoaded = false;
+  bool isNativeAd1Loaded = false;
   // bool isNativeAdLoaded = false;
 
   @override
@@ -41,6 +43,12 @@ class _HomePageState extends State<HomePage> {
     nativeAd!.load();
     nativeAd1 = AdCreation().loadNativeAd(nativeAd1);
     nativeAd1!.load();
+
+    if(nativeAd!.adUnitId.isNotEmpty ){
+      setState(() {
+        isNativeAdLoaded = true;
+      });
+    }
   }
 
   @override
@@ -219,6 +227,7 @@ class _HomePageState extends State<HomePage> {
               const SizedBox(
                 height: 20,
               ),
+              if(isNativeAdLoaded  && nativeAd!.adUnitId.isNotEmpty )
               AdCreation().showNativeAd(nativeAd),
               const SizedBox(
                 height: 20,

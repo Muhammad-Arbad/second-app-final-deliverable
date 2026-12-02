@@ -53,7 +53,7 @@ dependencies:
   fluttertoast: ^10.0.3
   gal: ^3.0.1
 
-  cached_network_image: ^4.0.7
+  cached_network_image: ^4.0.3
   video_player: ^2.14.1
   screenshot: ^3.0.0
   widget_mask: ^1.0.0+0
