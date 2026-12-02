@@ -27,7 +27,9 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return SafeArea(
+      top: false,
+      child: MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Flutter Demo',
       theme: ThemeData(
@@ -50,7 +52,7 @@ class MyApp extends StatelessWidget {
         WallpapersPage.routeName: (context) => WallpapersPage(),
         // ImageCropping.routeName : (context) =>ImageCropping(),
       },
-    );
+    ));
   }
 }
 //All Rights Reserved 2023

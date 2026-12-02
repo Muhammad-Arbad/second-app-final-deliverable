@@ -38,7 +38,7 @@ class AdMobService {
     if (Platform.isAndroid) {
       return _test
           ? 'ca-app-pub-3940256099942544/1033173712' // Google test interstitial
-          : 'ca-app-pub-2704682814304081/2235292196'; // Original id from client in first app
+          : 'ca-app-pub-3398262524144530/7302408083'; // 2nd app interstitial
     } else if (Platform.isIOS) {
       return '<YOUR_IOS_INTERSTITIAL_AD_UNIT_ID>';
     } else {
