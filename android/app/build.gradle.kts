@@ -20,7 +20,7 @@ android {
             storePassword = "taib rh@ste"
             keyPassword = "taib rh@ste"
             keyAlias = "key0"
-            storeFile = file("F:/Flutter Work/second-app-final-deliverable/android/Manapps")
+            storeFile = file("../Manapps") // android/Manapps (relative, har machine pe chalega)
         }
     }
 
