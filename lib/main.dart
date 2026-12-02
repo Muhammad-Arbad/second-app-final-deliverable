@@ -14,17 +14,17 @@ import 'package:photo_frame_second/views/splash_screen.dart';
 import 'package:photo_frame_second/views/test.dart';
 import 'package:photo_frame_second/views/wallpapers_page.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   MobileAds.instance.initialize();
   SystemChrome.setPreferredOrientations(
       [DeviceOrientation.portraitDown, DeviceOrientation.portraitUp]);
-  initializeFirabseStorage();
+  await initializeFirabseStorage();
 
   runApp(const MyApp());
 }
 
-void initializeFirabseStorage() async {
+Future<void> initializeFirabseStorage() async {
   await Firebase.initializeApp();
   // WidgetsFlutterBinding.ensureInitialized();
 // WidgetsFlutterBinding.ensureInitialized();

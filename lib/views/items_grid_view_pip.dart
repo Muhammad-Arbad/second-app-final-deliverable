@@ -11,6 +11,7 @@ import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
+import 'package:photo_frame_second/global_items/check_connection.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:photo_frame_second/ad_mobs_service/ad_mob_service.dart';
 import 'package:photo_frame_second/models/banner_model.dart';
@@ -195,7 +196,7 @@ class _PipItemsGridViewState extends State<PipItemsGridView> {
     });
 
     setState(() {});
-    bool result = await InternetConnectionChecker.instance.hasConnection;
+    bool result = await firebaseConnectionChecker.hasConnection;
     if (result) {
       loadFramesFromCloud();
     }
@@ -629,7 +630,7 @@ class _PipItemsGridViewState extends State<PipItemsGridView> {
                             onPressed: () async {
                               Navigator.pop(context);
 
-                              if (await InternetConnectionChecker.instance
+                              if (await firebaseConnectionChecker
                                   .hasConnection) {
                                 downloadSingleFrame(index, imageNames);
                                 // downloadSingleFrame(index, imageNames);

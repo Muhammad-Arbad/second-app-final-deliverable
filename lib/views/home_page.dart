@@ -36,19 +36,32 @@ class _HomePageState extends State<HomePage> {
   // bool isNativeAdLoaded = false;
 
   @override
-  void didChangeDependencies() {
-    // TODO: implement didChangeDependencies
-    super.didChangeDependencies();
-    nativeAd = AdCreation().loadNativeAd(nativeAd);
+  void initState() {
+    super.initState();
+    // Ads sirf ek dafa load (didChangeDependencies baar baar chalta tha)
+    nativeAd = AdCreation().loadNativeAd(nativeAd,
+        onLoaded: () {
+          if (mounted) setState(() => isNativeAdLoaded = true);
+        },
+        onFailed: () {
+          if (mounted) setState(() => isNativeAdLoaded = false);
+        });
     nativeAd!.load();
-    nativeAd1 = AdCreation().loadNativeAd(nativeAd1);
+    nativeAd1 = AdCreation().loadNativeAd(nativeAd1,
+        onLoaded: () {
+          if (mounted) setState(() => isNativeAd1Loaded = true);
+        },
+        onFailed: () {
+          if (mounted) setState(() => isNativeAd1Loaded = false);
+        });
     nativeAd1!.load();
+  }
 
-    if(nativeAd!.adUnitId.isNotEmpty ){
-      setState(() {
-        isNativeAdLoaded = true;
-      });
-    }
+  @override
+  void dispose() {
+    nativeAd?.dispose();
+    nativeAd1?.dispose();
+    super.dispose();
   }
 
   @override
@@ -227,8 +240,7 @@ class _HomePageState extends State<HomePage> {
               const SizedBox(
                 height: 20,
               ),
-              if(isNativeAdLoaded  && nativeAd!.adUnitId.isNotEmpty )
-              AdCreation().showNativeAd(nativeAd),
+              if (isNativeAdLoaded) AdCreation().showNativeAd(nativeAd),
               const SizedBox(
                 height: 20,
               ),
@@ -259,7 +271,7 @@ class _HomePageState extends State<HomePage> {
               const SizedBox(
                 height: 20,
               ),
-              AdCreation().showNativeAd(nativeAd1),
+              if (isNativeAd1Loaded) AdCreation().showNativeAd(nativeAd1),
             ],
           ),
         ));

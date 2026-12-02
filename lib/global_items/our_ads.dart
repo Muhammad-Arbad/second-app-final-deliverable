@@ -34,18 +34,18 @@ class AdCreation {
           );
   }
 
-  NativeAd loadNativeAd(NativeAd? nativeAd) {
+  NativeAd loadNativeAd(NativeAd? nativeAd,
+      {VoidCallback? onLoaded, VoidCallback? onFailed}) {
     return NativeAd(
       adUnitId: AdMobService.nativeAdUnitId,
       // factory Id: "listTile",
       factoryId: "listTileMedium",
       listener: NativeAdListener(onAdLoaded: (ad) {
-        // setState(() {
-        //   isNativeAdLoaded = true;
-        // });
+        onLoaded?.call();
       }, onAdFailedToLoad: (ad, error) {
-        // loadNativeAd2();
-        nativeAd!.dispose();
+        debugPrint("NativeAd failed to load: $error");
+        ad.dispose(); // jo ad fail hua wahi dispose (pehle null param pe crash hota tha)
+        onFailed?.call();
       }),
       request: AdRequest(),
     );

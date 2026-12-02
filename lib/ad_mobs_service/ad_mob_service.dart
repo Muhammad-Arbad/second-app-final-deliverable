@@ -51,7 +51,9 @@ class AdMobService {
 
   static String get nativeAdUnitId {
     if (Platform.isAndroid) {
-      return 'ca-app-pub-3398262524144530/1535055249';
+      return kDebugMode
+          ? 'ca-app-pub-3940256099942544/2247696110' // Google native test ID
+          : 'ca-app-pub-3398262524144530/1535055249';
     } else if (Platform.isIOS) {
       return '<YOUR_IOS_REWARDED_AD_UNIT_ID>';
     } else {

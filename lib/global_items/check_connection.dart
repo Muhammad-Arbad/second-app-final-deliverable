@@ -5,6 +5,15 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:internet_connection_checker/internet_connection_checker.dart';
+
+/// internet_connection_checker 3.x default me dummyapi/jsonplaceholder/fakestoreapi
+/// check karta hai; wo block/slow hon to cloud frames load nahi hote.
+/// Isliye seedha Firebase Storage host check karte hain.
+final InternetConnectionChecker firebaseConnectionChecker =
+    InternetConnectionChecker.createInstance(addresses: [
+  AddressCheckOption(uri: Uri.parse('https://firebasestorage.googleapis.com')),
+]);
 
 
 
