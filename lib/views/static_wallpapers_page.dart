@@ -74,10 +74,11 @@ class _StaticWallpaperPageState extends State<StaticWallpaperPage> {
   }
 
   void loadStaticWallpapersFromAssets() async {
-    final manifestContent = await rootBundle.loadString('AssetManifest.json');
-    final Map<String, dynamic> manifestMap = json.decode(manifestContent);
-    log(json.decode(manifestContent).toString());
-    final imagePaths = manifestMap.keys
+    // Flutter 3.x: AssetManifest.json ab nahi banta, .bin API use karo
+    final List<String> manifestKeys =
+        (await AssetManifest.loadFromAssetBundle(rootBundle)).listAssets();
+    log(manifestKeys.toString());
+    final imagePaths = manifestKeys
         .where((String key) => key.contains(
         '${widget.bannerModel.assetsCompletePath}/${widget.bannerModel.frameLocationName}/'))
         .toList();

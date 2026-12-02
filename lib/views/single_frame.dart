@@ -825,20 +825,22 @@ class _SingleFrameState extends State<SingleFrame> {
   // }
 
   void loadStickers() async {
-    final manifestContent = await rootBundle.loadString('AssetManifest.json');
-    final Map<String, dynamic> manifestMap = json.decode(manifestContent);
+    // Flutter 3.x: AssetManifest.json ab nahi banta, .bin API use karo
+    final List<String> manifestKeys =
+        (await AssetManifest.loadFromAssetBundle(rootBundle)).listAssets();
 
-    final stickersPath = manifestMap.keys
+    final stickersPath = manifestKeys
         .where((String key) => key.contains('assets/stickers/'))
         .toList();
     stickersList = stickersPath;
   }
 
   void loadFonts() async {
-    final manifestContent = await rootBundle.loadString('AssetManifest.json');
-    final Map<String, dynamic> manifestMap = json.decode(manifestContent);
+    // Flutter 3.x: AssetManifest.json ab nahi banta, .bin API use karo
+    final List<String> manifestKeys =
+        (await AssetManifest.loadFromAssetBundle(rootBundle)).listAssets();
 
-    final fontsPath = manifestMap.keys
+    final fontsPath = manifestKeys
         .where((String key) => key.contains('assets/fonts'))
         .toList();
     fontsInTextEditor = fontsPath;

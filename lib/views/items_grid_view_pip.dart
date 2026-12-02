@@ -161,10 +161,11 @@ class _PipItemsGridViewState extends State<PipItemsGridView> {
 
   void loadFramesFromAssets() async {
     // print('${widget.bannerModel.assetsCompletePath}/${widget.bannerModel.frameLocationName}/');
-    final manifestContent = await rootBundle.loadString('AssetManifest.json');
-    final Map<String, dynamic> manifestMap = json.decode(manifestContent);
+    // Flutter 3.x: AssetManifest.json ab nahi banta, .bin API use karo
+    final List<String> manifestKeys =
+        (await AssetManifest.loadFromAssetBundle(rootBundle)).listAssets();
     // log(json.decode(manifestContent).toString());
-    final imagePaths = manifestMap.keys.where((String key) => key.contains(
+    final imagePaths = manifestKeys.where((String key) => key.contains(
         // '${widget.bannerModel.assetsCompletePath}/${widget.bannerModel.frameLocationName}/'))
         '${widget.bannerModel.assetsCompletePath}/preview/')).toList();
     for (int i = 0; i < imagePaths.length; i++) {
