@@ -12,6 +12,7 @@ import 'dart:async';
 import 'dart:ui' as ui;
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:flutter/material.dart';
+import 'package:photo_frame_second/widgets/bottom_buttons_bar.dart';
 import 'package:flutter/rendering.dart';
 import 'package:gal/gal.dart';
 import 'package:image_picker/image_picker.dart';
@@ -444,15 +445,11 @@ class _SingleFrameState extends State<SingleFrame> {
                       alignment: Alignment.bottomCenter,
                       child: addTextToScreen())
                   : IgnorePointer(),
-              Container(
+              BottomButtonsBar(
                 height: MediaQuery.of(context).size.height * 0.08,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
+                children: [
                     ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.white // Background color
-                          ),
+                      style: bottomButtonStyle,
                       onPressed: () {
                         setState(() {
                           showStickerGrid = false;
@@ -477,9 +474,7 @@ class _SingleFrameState extends State<SingleFrame> {
                       ),
                     ),
                     ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.white // Background color
-                          ),
+                      style: bottomButtonStyle,
                       onPressed: () {
                         setState(() {
                           showStickerGrid = false;
@@ -501,9 +496,7 @@ class _SingleFrameState extends State<SingleFrame> {
                       ),
                     ),
                     ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.white // Background color
-                          ),
+                      style: bottomButtonStyle,
                       onPressed: () {
                         //addStickerToScreen();
 
@@ -532,9 +525,7 @@ class _SingleFrameState extends State<SingleFrame> {
                       ),
                     ),
                     ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.white // Background color
-                          ),
+                      style: bottomButtonStyle,
                       onPressed: () {
                         setState(() {
                           showFrameGrid = false;
@@ -562,9 +553,7 @@ class _SingleFrameState extends State<SingleFrame> {
                       ),
                     ),
                     ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.white // Background color
-                          ),
+                      style: bottomButtonStyle,
                       onPressed: () {
                         setState(() {
                           showStickerGrid = false;
@@ -585,8 +574,7 @@ class _SingleFrameState extends State<SingleFrame> {
                         ],
                       ),
                     ),
-                  ],
-                ),
+                ],
               ),
             ],
           ),
