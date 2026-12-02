@@ -2,7 +2,6 @@ library flutter_shapes;
 
 import 'dart:math';
 import 'dart:ui';
-import 'dart:developer';
 
 double radians(double degree) {
   return degree * pi / 180;

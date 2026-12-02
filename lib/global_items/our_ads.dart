@@ -43,7 +43,6 @@ class AdCreation {
       listener: NativeAdListener(onAdLoaded: (ad) {
         onLoaded?.call();
       }, onAdFailedToLoad: (ad, error) {
-        debugPrint("NativeAd failed to load: $error");
         ad.dispose(); // jo ad fail hua wahi dispose (pehle null param pe crash hota tha)
         onFailed?.call();
       }),

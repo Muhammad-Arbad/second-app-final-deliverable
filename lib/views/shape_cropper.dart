@@ -1,14 +1,10 @@
 import 'dart:async';
-import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:photo_frame_second/views/shapes.dart';
 import 'package:photo_frame_second/widgets/custom_clipper_shape.dart';
-import 'package:photo_frame_second/widgets/custom_painter.dart';
-import 'package:photo_frame_second/widgets/customm_clipper.dart';
-import 'package:photo_frame_second/widgets/moveable_widget.dart';
 import 'package:photo_frame_second/widgets/our_scaffold.dart';
 import 'dart:ui' as ui;
 
@@ -110,7 +106,6 @@ class _ShapeImageCropperState extends State<ShapeImageCropper> {
                     _screenshotController
                         .capture()
                         .then((Uint8List? imageList) async {
-                      print("INSIDE CAPTURE SCREENSHOT");
                       cropImage = imageList;
                       setState(() {
                         cropedImage = ClipPath(
@@ -120,7 +115,6 @@ class _ShapeImageCropperState extends State<ShapeImageCropper> {
                         );
                       });
 
-                      log(imageList.toString());
                       Navigator.pop(context, cropedImage);
                       // if (imageList != null) {
                       //   String path = await FileSaver.instance
@@ -174,7 +168,6 @@ class _ShapesGridState extends State<ShapesGrid> {
       children: List.generate(
         Shapes.types.length,
         (index) => singleSticker(context, index, () {
-          log(index.toString());
         }),
       ),
     );
@@ -237,7 +230,6 @@ class _MyPainter extends CustomPainter {
         ..center = Offset(0, 0))
           .draw(type);
 
-      log(p.toString());
     }
   }
 }

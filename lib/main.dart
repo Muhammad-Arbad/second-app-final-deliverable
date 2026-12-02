@@ -2,16 +2,8 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-import 'package:photo_frame_second/views/frame_categories.dart';
-import 'package:photo_frame_second/views/free_hand_cropper.dart';
 import 'package:photo_frame_second/views/greeting_categories.dart';
-import 'package:photo_frame_second/views/home_page.dart';
-import 'package:photo_frame_second/views/items_grid_view.dart';
-import 'package:photo_frame_second/views/cropingTesting.dart';
-import 'package:photo_frame_second/views/native_ads_screen.dart';
-import 'package:photo_frame_second/views/pip_photo_page.dart';
 import 'package:photo_frame_second/views/splash_screen.dart';
-import 'package:photo_frame_second/views/test.dart';
 import 'package:photo_frame_second/views/wallpapers_page.dart';
 
 Future<void> main() async {

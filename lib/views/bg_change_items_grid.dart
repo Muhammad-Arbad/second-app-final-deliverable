@@ -1,19 +1,14 @@
-import 'dart:convert';
-import 'dart:developer';
 import 'dart:io' as io;
 import 'dart:io';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:photo_frame_second/ad_mobs_service/ad_mob_service.dart';
 import 'package:photo_frame_second/models/banner_model.dart';
 import 'package:photo_frame_second/models/image_detail_model.dart';
 import 'package:photo_frame_second/views/single_bg_change.dart';
-import 'package:photo_frame_second/views/single_frame.dart';
 
 class BgChangeItemsGridView extends StatefulWidget {
   BannerModel bannerModel;
@@ -51,20 +46,17 @@ class _BgChangeItemsGridViewState extends State<BgChangeItemsGridView> {
   }
 
   void _createInterstitialAd() {
-    log("INSIDE CREATE INTESTIAL AD");
     RewardedAd.load(
         // adUnitId: AdMobService.rewardedAdUnitId,
         adUnitId: AdMobService.interstitialAdUnitId,
         request: AdRequest(),
         rewardedAdLoadCallback: RewardedAdLoadCallback(
           onAdLoaded: (RewardedAd ad) {
-            print('$ad loaded.');
             rewardedAd = ad;
             isInterstitialLoaded = true;
             _numRewardedLoadAttempts = 0;
           },
           onAdFailedToLoad: (LoadAdError error) {
-            print('RewardedAd failed to load: $error');
             rewardedAd = null;
             _numRewardedLoadAttempts += 1;
             if (_numRewardedLoadAttempts < maxFailedLoadAttempts) {
@@ -89,17 +81,14 @@ class _BgChangeItemsGridViewState extends State<BgChangeItemsGridView> {
 
   void showInterstitialAd() {
     interstitialAd!.fullScreenContentCallback = FullScreenContentCallback(
-      onAdShowedFullScreenContent: (InterstitialAd ad) =>
-          print('%ad onAdShowedFullScreenContent.'),
+      onAdShowedFullScreenContent: (InterstitialAd ad) {},
       onAdDismissedFullScreenContent: (InterstitialAd ad) {
-        print('$ad onAdDismissedFullScreenContent.');
         ad.dispose();
       },
       onAdFailedToShowFullScreenContent: (InterstitialAd ad, AdError error) {
-        print('$ad onAdFailedToShowFullScreenContent: $error');
         ad.dispose();
       },
-      onAdImpression: (InterstitialAd ad) => print('$ad impression occurred.'),
+      onAdImpression: (InterstitialAd ad) {},
     );
     interstitialAd!.show();
   }
@@ -131,12 +120,10 @@ class _BgChangeItemsGridViewState extends State<BgChangeItemsGridView> {
         request: AdRequest(),
         rewardedAdLoadCallback: RewardedAdLoadCallback(
           onAdLoaded: (RewardedAd ad) {
-            print('$ad loaded.');
             _rewardedAd = ad;
             _numRewardedLoadAttempts = 0;
           },
           onAdFailedToLoad: (LoadAdError error) {
-            print('RewardedAd failed to load: $error');
             _rewardedAd = null;
             _numRewardedLoadAttempts += 1;
             if (_numRewardedLoadAttempts < maxFailedLoadAttempts) {
@@ -147,12 +134,9 @@ class _BgChangeItemsGridViewState extends State<BgChangeItemsGridView> {
   }
 
   void loadFramesFromAssets() async {
-    print(
-        '${widget.bannerModel.assetsCompletePath}/${widget.bannerModel.frameLocationName}/');
     // Flutter 3.x: AssetManifest.json ab nahi banta, .bin API use karo
     final List<String> manifestKeys =
         (await AssetManifest.loadFromAssetBundle(rootBundle)).listAssets();
-    log(manifestKeys.toString());
     final imagePaths = manifestKeys
         .where((String key) => key.contains(
             '${widget.bannerModel.assetsCompletePath}/${widget.bannerModel.frameLocationName}/'))
@@ -175,8 +159,6 @@ class _BgChangeItemsGridViewState extends State<BgChangeItemsGridView> {
     final String dir = (await getApplicationDocumentsDirectory()).path;
     io.Directory("$dir").listSync().forEach((element) {
       if (element.path.contains(namePrefix)) {
-        print("foreash");
-        print(element.path);
         framesDetails.add(ImgDetails(
             path: element.path,
             category: 'local',
@@ -191,8 +173,6 @@ class _BgChangeItemsGridViewState extends State<BgChangeItemsGridView> {
   }
 
   void loadFramesFromCloud() async {
-    print("Cloud reference name = " + widget.bannerModel.cloudReferenceName);
-    print("Frame location name = " + widget.bannerModel.frameLocationName);
     localFramesCount = framesDetails.length;
 
     final _firestorage = FirebaseStorage.instance;
@@ -372,7 +352,6 @@ class _BgChangeItemsGridViewState extends State<BgChangeItemsGridView> {
 
   Future downloadFrame(imageNames, int index) async {
     if (index % 2 == 1) {
-      print("It is Locked Frame: $index");
       showDialog(
           context: context,
           builder: (BuildContext context) {
@@ -498,7 +477,6 @@ class _BgChangeItemsGridViewState extends State<BgChangeItemsGridView> {
     String namePrefix = widget.bannerModel.cloudReferenceName +
         "%2F" +
         widget.bannerModel.frameLocationName;
-    print("Location prefix name = " + namePrefix);
     setState(() {
       isDownloading[index] = true;
     });

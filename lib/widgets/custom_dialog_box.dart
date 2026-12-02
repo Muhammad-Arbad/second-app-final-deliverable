@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:photo_frame_second/widgets/icon_with_name.dart';
 
 class CustomDialogBox extends StatelessWidget {

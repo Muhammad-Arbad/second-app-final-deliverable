@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -26,7 +25,6 @@ class _MyStuffState extends State<MyStuff> {
     // _createBannerAd();
 
     bannerAd = AdCreation().createBannerAd();
-    log(bannerAd!.responseInfo.toString());
     // TODO: implement initState
     super.initState();
   }

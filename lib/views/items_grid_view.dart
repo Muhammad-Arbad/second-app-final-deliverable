@@ -1,6 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
-import 'dart:developer';
 import 'dart:io' as io;
 import 'dart:io';
 import 'package:firebase_storage/firebase_storage.dart';
@@ -8,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:photo_frame_second/global_items/check_connection.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:photo_frame_second/ad_mobs_service/ad_mob_service.dart';
@@ -45,7 +42,6 @@ class _ItemsGridViewState extends State<ItemsGridView> {
   @override
   void initState() {
     // TODO: implement initState
-    print("INSIDE LIST OF FRAMES");
     super.initState();
     // loadAds();
     _createInterstitialAd();
@@ -61,21 +57,17 @@ class _ItemsGridViewState extends State<ItemsGridView> {
   }
 
   Future<void> _createRewardedAd() async {
-    print("CREATE REWARDED AD");
     RewardedAd.loadWithAdManagerAdRequest(
       adUnitId: AdMobService.rewardedAdUnitId,
       adManagerRequest: const AdManagerAdRequest(),
       // adManagerAdRequest: AdManagerAdRequest(),
       rewardedAdLoadCallback: RewardedAdLoadCallback(
         onAdLoaded: (RewardedAd ad) {
-          print('RewardedAd ad loaded');
-          print('$ad loaded.');
           rewardedAd = ad;
 
           _numRewardedLoadAttempts = 0;
         },
         onAdFailedToLoad: (LoadAdError error) {
-          print('RewardedAd failed to load: $error');
           //  _rewardedAd = null;
           //_numRewardedLoadAttempts += 1;
           // if (_numRewardedLoadAttempts < maxFailedLoadAttempts) {
@@ -114,13 +106,11 @@ class _ItemsGridViewState extends State<ItemsGridView> {
                 // Called when a click is recorded for an ad.
                 onAdClicked: (ad) {});
 
-            debugPrint('$ad loaded.');
             // Keep a reference to the ad so you can show it later.
             _interstitialAd = ad;
           },
           // Called when an ad request failed.
           onAdFailedToLoad: (LoadAdError error) {
-            debugPrint('InterstitialAd failed to load: $error');
             _numRewardedLoadAttempts += 1;
             if (_numRewardedLoadAttempts < maxFailedLoadAttempts) {
               _createInterstitialAd();
@@ -151,13 +141,11 @@ class _ItemsGridViewState extends State<ItemsGridView> {
         request: AdRequest(),
         rewardedAdLoadCallback: RewardedAdLoadCallback(
           onAdLoaded: (RewardedAd ad) {
-            print('$ad loaded.');
             rewardedAd = ad;
             isInterstitialLoaded = true;
             _numRewardedLoadAttempts = 0;
           },
           onAdFailedToLoad: (LoadAdError error) {
-            print('RewardedAd failed to load: $error');
             rewardedAd = null;
             _numRewardedLoadAttempts += 1;
             if (_numRewardedLoadAttempts < maxFailedLoadAttempts) {
@@ -169,17 +157,14 @@ class _ItemsGridViewState extends State<ItemsGridView> {
 
   void showInterstitialAd() {
     interstitialAd!.fullScreenContentCallback = FullScreenContentCallback(
-      onAdShowedFullScreenContent: (InterstitialAd ad) =>
-          print('%ad onAdShowedFullScreenContent.'),
+      onAdShowedFullScreenContent: (InterstitialAd ad) {},
       onAdDismissedFullScreenContent: (InterstitialAd ad) {
-        print('$ad onAdDismissedFullScreenContent.');
         ad.dispose();
       },
       onAdFailedToShowFullScreenContent: (InterstitialAd ad, AdError error) {
-        print('$ad onAdFailedToShowFullScreenContent: $error');
         ad.dispose();
       },
-      onAdImpression: (InterstitialAd ad) => print('$ad impression occurred.'),
+      onAdImpression: (InterstitialAd ad) {},
     );
     interstitialAd!.show();
   }
@@ -231,8 +216,6 @@ class _ItemsGridViewState extends State<ItemsGridView> {
   }
 
   void loadFramesFromCloud() async {
-    print("Cloud reference name = " + widget.bannerModel.cloudReferenceName);
-    print("Frame location name = " + widget.bannerModel.frameLocationName);
     localFramesCount = framesDetails.length;
 
     final _firestorage = FirebaseStorage.instance;
@@ -438,7 +421,6 @@ class _ItemsGridViewState extends State<ItemsGridView> {
   }
 
   void downloadSingleFrame(int index, dynamic frameName) async {
-    print("INDEX VALUE :: $index");
     String namePrefix = widget.bannerModel.cloudReferenceName +
         "%2F" +
         widget.bannerModel.frameLocationName;
@@ -466,10 +448,8 @@ class _ItemsGridViewState extends State<ItemsGridView> {
   }
 
   Future<bool> _showRewardedAd(Function() onUserEarned) async {
-    log("INSIDE SHOW REWARDED AD FUNCTION");
     if (rewardedAd == null) {
       // print('Warning: attempt to show rewarded before loaded.');
-      log("INSIDE IF");
       return false;
     }
     rewardedAd!.fullScreenContentCallback = FullScreenContentCallback(
@@ -488,13 +468,11 @@ class _ItemsGridViewState extends State<ItemsGridView> {
       _createRewardedAd();
     });
 
-    log("BEFORE RETURN");
     return true;
   }
 
   Future downloadFrame(imageNames, int index) async {
     if (index % 2 == 1) {
-      print("It is Locked Frame: $index");
 
       showDialog(
           context: context,

@@ -62,24 +62,19 @@ Future<dynamic> showModal(BuildContext context, bool isAdLoaded,
                         onTap: () {
                           adObj!.fullScreenContentCallback =
                               FullScreenContentCallback(
-                            onAdShowedFullScreenContent: (InterstitialAd ad) =>
-                                print('%ad onAdShowedFullScreenContent.'),
+                            onAdShowedFullScreenContent: (InterstitialAd ad) {},
                             onAdDismissedFullScreenContent:
                                 (InterstitialAd ad) {
 
-                              print('$ad onAdDismissedFullScreenContent.');
 
                               ad.dispose();
                               
                             },
                             onAdFailedToShowFullScreenContent:
                                 (InterstitialAd ad, AdError error) {
-                              print(
-                                  '$ad onAdFailedToShowFullScreenContent: $error');
                               ad.dispose();
                             },
-                            onAdImpression: (InterstitialAd ad) =>
-                                print('$ad impression occurred.'),
+                            onAdImpression: (InterstitialAd ad) {},
                           );
                           adObj.show();
                           

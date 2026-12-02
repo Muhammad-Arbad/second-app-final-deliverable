@@ -104,29 +104,12 @@ flutter:
    - assets/categories/pip/frames/
    - assets/categories/pip/preview/
    - assets/categories/pip/whiteBackground/
-   - assets/categories/frameCollage/
    - assets/categories/backgrounds/backgroundImages/
    - assets/categories/icons/
    - assets/stickers/
    - assets/categories/bannerImages/
-   - assets/categories/frames/
-   - assets/categories/frames/anniversary/
-   - assets/categories/frames/baby/
-   - assets/categories/frames/birthday/
-   - assets/categories/frames/flower/
-   - assets/categories/frames/garden/
-   - assets/categories/frames/love/
-   - assets/categories/frames/night/
-   - assets/categories/frames/sunrise/
-   - assets/categories/frames/underwater/
-   - assets/categories/frames/waterfall/
-   - assets/categories/frames/wishes/
    - assets/categories/wallpapers/wallpaperImages/
    - assets/categories/wallpapers/wallpaperVideos/
-   - assets/categories/greetings/categories/birthday/
-   - assets/categories/greetings/categories/flower/
-   - assets/categories/greetings/categories/goodmorning/
-   - assets/categories/greetings/categories/love/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware

@@ -1,4 +1,3 @@
-import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -30,7 +29,6 @@ class _FramesCategoriesState extends State<FramesCategories> {
   @override
   void initState() {
     // TODO: implement initState
-    print("INSIDE FRAME CATEGORIES");
     super.initState();
 
     for (int i = 0; i < GlobalItems().framesBannerList.length; i++) {

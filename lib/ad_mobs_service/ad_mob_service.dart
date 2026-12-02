@@ -62,11 +62,10 @@ class AdMobService {
   }
 
   static final BannerAdListener bannerAdListener = BannerAdListener(
-    onAdLoaded: (ad) => print("Add Loaded"),
+    onAdLoaded: (ad) {},
     onAdFailedToLoad: (ad, errorCode) {
       ad.dispose();
-      print("Add Failed to Load: $errorCode");
     },
-    onAdOpened: ((ad) => print("Add Opened")),
+    onAdOpened: ((ad) {}),
   );
 }

@@ -102,8 +102,6 @@ class _GreetingCategoriesState extends State<GreetingCategories> {
                             bannerModel: bannerModel,
                           )));
 
-              print(bannerModel.frameLocationName);
-              print(bannerModel.assetsCompletePath);
             },
             highlightColor: Colors.yellow.withOpacity(0.3),
             child: Column(

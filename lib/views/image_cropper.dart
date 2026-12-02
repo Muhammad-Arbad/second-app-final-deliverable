@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:developer';
 import 'dart:io';
 import 'dart:ui';
 import 'package:flutter/foundation.dart';
@@ -214,7 +213,6 @@ class _ImageCropperState extends State<ImageCropper> {
                     );
                   });
 
-                  log(imageList.toString());
                   Navigator.pop(context, cropedImage);
                 });
               },

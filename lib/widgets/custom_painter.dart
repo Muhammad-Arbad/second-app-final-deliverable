@@ -68,7 +68,6 @@
 // }
 
 
-import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'dart:ui' as ui;
 
@@ -118,7 +117,6 @@ class MyImagePainter extends CustomPainter {
 
       } catch (err) {
         // ignore: prefer_interpolation_to_compose_strings
-        print("Error: " + err.toString());
       }
     }
   }

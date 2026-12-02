@@ -1,5 +1,3 @@
-import 'dart:convert';
-import 'dart:developer';
 import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui';
@@ -16,7 +14,6 @@ import 'package:flutter/rendering.dart';
 import 'package:gal/gal.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:photo_frame_second/global_items/global_items.dart';
 import 'package:photo_frame_second/models/banner_model.dart';
 import 'package:photo_frame_second/models/image_detail_model.dart';
 import 'package:photo_frame_second/views/single_frame.dart';
@@ -74,9 +71,6 @@ class _SinglePipFrameState extends State<SinglePipFrame> {
     // TODO: implement initState
 
     super.initState();
-    log(widget.imageDetal.path);
-    log(widget.imageDetal.frameName);
-    log(widget.imageDetal.category);
     whiteBackground =
         widget.imageDetal.path.replaceAll("preview", "whiteBackground");
     framePath = widget.imageDetal.path.replaceAll("preview", "frames");
@@ -547,10 +541,8 @@ class _SinglePipFrameState extends State<SinglePipFrame> {
       final String dir = (await getApplicationDocumentsDirectory()).path;
       final String fullPath =
           '$dir/' + widget.frameCategoryName + '${DateTime.now()}.jpg';
-      print(dir);
       File capturedFile = File(fullPath);
       await capturedFile.writeAsBytes(pngBytes);
-      print("Captured Path" + capturedFile.path);
 
       // gallery_saver band ho chuka — ab gal (fail pe exception deta hai)
       await Gal.putImage(capturedFile.path, album: widget.frameCategoryName)

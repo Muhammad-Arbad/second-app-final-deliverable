@@ -1,5 +1,4 @@
 
-import 'dart:developer';
 import 'dart:io';
 import 'package:async_wallpaper/async_wallpaper.dart';
 import 'package:flutter/material.dart';
@@ -7,7 +6,6 @@ import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:photo_frame_second/models/image_detail_model.dart';
-import 'package:photo_frame_second/widgets/custom_dialog_box.dart';
 import 'package:photo_frame_second/widgets/icon_with_name.dart';
 
 
@@ -91,10 +89,7 @@ class _SingleStaticWallpaperViewState extends State<SingleStaticWallpaperView> {
 
     if(widget.wallpaperDetail.category == "assets"){
 
-      log("inside if");
 
-      log("FILE PATH ${widget.wallpaperDetail.frameName}");
-      log(path);
 
       final byteData = await rootBundle.load(widget.wallpaperDetail.path);
       final file = File('${(await getTemporaryDirectory()).path}/${widget.wallpaperDetail.frameName}');
@@ -135,21 +130,15 @@ class _SingleStaticWallpaperViewState extends State<SingleStaticWallpaperView> {
 
     else{
 
-      log("FILE PATH ${widget.wallpaperDetail.frameName}");
-      log(path);
 
       final byteData  = await File(path).readAsBytes();
 
-      log("BYTE DATA");
-      log(byteData.toString());
 
       // dynamic file = File('${(await getTemporaryDirectory()).path}/test.jpg');
       final file = File('${(await getTemporaryDirectory()).path}/${widget.wallpaperDetail.frameName}');
       await file.writeAsBytes(byteData.buffer.asUint8List(byteData.offsetInBytes, byteData.lengthInBytes));
       path = file.path;
 
-      log("FILE PATH");
-      log(path);
 
 
         setState(() {
@@ -170,15 +159,12 @@ class _SingleStaticWallpaperViewState extends State<SingleStaticWallpaperView> {
         }
 
       if (await File(file.path).exists()) {
-        log("FILE EXIST");
         await File(file.path).delete();
         path = '';
         // file = '';
 
       }
 
-      log("After Deleting");
-      log(path);
 
         setState(() {
           isLoading = false;
@@ -199,14 +185,11 @@ class _SingleStaticWallpaperViewState extends State<SingleStaticWallpaperView> {
 
   Future<void> deleteFile(File file) async {
 
-    print("Inside delete file function");
     try {
       if (await file.exists()) {
         await file.delete();
-        log("This is Try in deleteFile");
       }
     } catch (e) {
-      log("This is Cash in deleteFile");
       // Error in getting access to the file.
     }
   }

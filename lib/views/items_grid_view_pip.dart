@@ -1,16 +1,12 @@
 import 'dart:async';
-import 'dart:convert';
-import 'dart:developer';
 import 'dart:io' as io;
 import 'dart:io';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:photo_frame_second/global_items/check_connection.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:photo_frame_second/ad_mobs_service/ad_mob_service.dart';
@@ -65,12 +61,10 @@ class _PipItemsGridViewState extends State<PipItemsGridView> {
       // adManagerAdRequest: AdManagerAdRequest(),
       rewardedAdLoadCallback: RewardedAdLoadCallback(
         onAdLoaded: (RewardedAd ad) {
-          print('$ad loaded.');
           _rewardedAd = ad;
           _numRewardedLoadAttempts = 0;
         },
         onAdFailedToLoad: (LoadAdError error) {
-          print('RewardedAd failed to load: $error');
           //  _rewardedAd = null;
           //_numRewardedLoadAttempts += 1;
           // if (_numRewardedLoadAttempts < maxFailedLoadAttempts) {
@@ -82,7 +76,6 @@ class _PipItemsGridViewState extends State<PipItemsGridView> {
   }
 
   void _createInterstitialAd() {
-    log("INSIDE CREATE INTESTIAL AD");
     RewardedAd.load(
       // adUnitId: AdMobService.rewardedAdUnitId,
         adUnitId: AdMobService.interstitialAdUnitId,
@@ -90,13 +83,11 @@ class _PipItemsGridViewState extends State<PipItemsGridView> {
         request: AdRequest(),
         rewardedAdLoadCallback: RewardedAdLoadCallback(
           onAdLoaded: (RewardedAd ad) {
-            print('$ad loaded.');
             rewardedAd = ad;
             isInterstitialLoaded = true;
             _numRewardedLoadAttempts = 0;
           },
           onAdFailedToLoad: (LoadAdError error) {
-            print('RewardedAd failed to load: $error');
             rewardedAd = null;
             _numRewardedLoadAttempts += 1;
             if (_numRewardedLoadAttempts < maxFailedLoadAttempts) {
@@ -205,7 +196,6 @@ class _PipItemsGridViewState extends State<PipItemsGridView> {
   }
 
   void loadFramesFromCloud() async {
-    print("INSIDE CLOUD");
     // print("Cloud reference name = " +widget.bannerModel.cloudReferenceName);
     // print("Frame location name = " +widget.bannerModel.frameLocationName);
     localFramesCount = framesDetails.length;
@@ -411,10 +401,8 @@ class _PipItemsGridViewState extends State<PipItemsGridView> {
 
 
   Future<bool> _showRewardedAd() async {
-    log("INSIDE SHOW REWARDED AD FUNCTION");
     if (rewardedAd == null) {
       // print('Warning: attempt to show rewarded before loaded.');
-      log("INSIDE IF");
       return false;
     }
     rewardedAd!.fullScreenContentCallback = FullScreenContentCallback(
@@ -441,7 +429,6 @@ class _PipItemsGridViewState extends State<PipItemsGridView> {
 
     });
 
-    log("BEFORE RETURN");
     return true;
   }
 
@@ -481,7 +468,6 @@ class _PipItemsGridViewState extends State<PipItemsGridView> {
   Future downloadFrame(imageNames, int index) async {
 
     if (index % 2 == 1) {
-      print("It is Locked Frame: $index");
       showDialog(
           context: context,
           builder: (BuildContext context) {

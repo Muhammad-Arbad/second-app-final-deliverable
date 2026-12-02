@@ -1,8 +1,5 @@
-import 'dart:convert';
-import 'dart:developer';
 import 'dart:io' as io;
 import 'dart:io';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -57,13 +54,11 @@ class _StaticWallpaperPageState extends State<StaticWallpaperPage> {
         request: AdRequest(),
         rewardedAdLoadCallback: RewardedAdLoadCallback(
           onAdLoaded: (RewardedAd ad) {
-            print('$ad loaded.');
             _rewardedAd = ad;
             isInterstitialLoaded = true;
             _numRewardedLoadAttempts = 0;
           },
           onAdFailedToLoad: (LoadAdError error) {
-            print('RewardedAd failed to load: $error');
             _rewardedAd = null;
             _numRewardedLoadAttempts += 1;
             if (_numRewardedLoadAttempts < maxFailedLoadAttempts) {
@@ -77,7 +72,6 @@ class _StaticWallpaperPageState extends State<StaticWallpaperPage> {
     // Flutter 3.x: AssetManifest.json ab nahi banta, .bin API use karo
     final List<String> manifestKeys =
         (await AssetManifest.loadFromAssetBundle(rootBundle)).listAssets();
-    log(manifestKeys.toString());
     final imagePaths = manifestKeys
         .where((String key) => key.contains(
         '${widget.bannerModel.assetsCompletePath}/${widget.bannerModel.frameLocationName}/'))
@@ -98,8 +92,6 @@ class _StaticWallpaperPageState extends State<StaticWallpaperPage> {
     final String dir = (await getApplicationDocumentsDirectory()).path;
     io.Directory("$dir").listSync().forEach((element) {
       if (element.path.contains(namePrefix)) {
-        print("foreash");
-        print(element.path);
         staticWallpapersDetails.add(ImgDetails(
             path: element.path,
             category: 'local',
@@ -113,8 +105,6 @@ class _StaticWallpaperPageState extends State<StaticWallpaperPage> {
   }
 
   void loadStaticWallpapersFromCloud() async {
-    print("Cloud reference name = " +widget.bannerModel.cloudReferenceName);
-    print("Frame location name = " +widget.bannerModel.frameLocationName);
     localStaticWallpaperCount = staticWallpapersDetails.length;
 
     final _firestorage = FirebaseStorage.instance;
@@ -126,7 +116,6 @@ class _StaticWallpaperPageState extends State<StaticWallpaperPage> {
       String url = await ref.getDownloadURL();
       bool isFrameFoundLocally = false;
 
-      print(url);
 
       for (int i = 0; i < localStaticWallpaperCount; i++) {
         if (url.contains(staticWallpapersDetails[i].frameName)) {
@@ -203,9 +192,6 @@ class _StaticWallpaperPageState extends State<StaticWallpaperPage> {
                     wallpaperDetail: staticWallpaperDetail,
                   )));
 
-          log(staticWallpaperDetail.frameName);
-          log(staticWallpaperDetail.category);
-          log(staticWallpaperDetail.path);
 
         },
         child: isDownloading[index]!
@@ -440,11 +426,7 @@ class _StaticWallpaperPageState extends State<StaticWallpaperPage> {
 
                             if(isInterstitialLoaded == true){
                               if (await _showRewardedAd()){
-                                log("INSIDE IF CONDITION");
-                                print(widget.bannerModel.frameLocationName);
-                                print(widget.bannerModel.cloudReferenceName);
                                 String namePrefix =  widget.bannerModel.cloudReferenceName+"%2F"+widget.bannerModel.frameLocationName;
-                                print("Location prefix name = "+namePrefix);
                                 setState(() {isDownloading[index] = true;});
                                 final dir = await getApplicationDocumentsDirectory();
                                 final file = File('${dir.path}/$namePrefix%2F${imageNames}');
@@ -463,7 +445,6 @@ class _StaticWallpaperPageState extends State<StaticWallpaperPage> {
                             }
                             else{
 
-                              log("INSIDE ELSE CONDITION");
                               String namePrefix =  widget.bannerModel.cloudReferenceName+"%2F"+widget.bannerModel.frameLocationName;
                               setState(() {isDownloading[index] = true;});
                               final dir = await getApplicationDocumentsDirectory();
@@ -546,10 +527,7 @@ class _StaticWallpaperPageState extends State<StaticWallpaperPage> {
                           onPressed: () async {
 
                             Navigator.pop(context);
-                            print(widget.bannerModel.frameLocationName);
-                            print(widget.bannerModel.cloudReferenceName);
                             String namePrefix =  widget.bannerModel.cloudReferenceName+"%2F"+widget.bannerModel.frameLocationName;
-                            print("Location prefix name = "+namePrefix);
                             setState(() {isDownloading[index] = true;});
                             final dir = await getApplicationDocumentsDirectory();
                             final file = File('${dir.path}/$namePrefix%2F${imageNames}');

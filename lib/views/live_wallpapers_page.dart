@@ -1,5 +1,3 @@
-import 'dart:convert';
-import 'dart:developer';
 import 'dart:io' as io;
 import 'dart:io';
 import 'package:async_wallpaper/async_wallpaper.dart';
@@ -60,12 +58,10 @@ class _LiveWallpapersPageState extends State<LiveWallpapersPage> {
         request: AdRequest(),
         rewardedAdLoadCallback: RewardedAdLoadCallback(
           onAdLoaded: (RewardedAd ad) {
-            print('$ad loaded.');
             _rewardedAd = ad;
             _numRewardedLoadAttempts = 0;
           },
           onAdFailedToLoad: (LoadAdError error) {
-            print('RewardedAd failed to load: $error');
             _rewardedAd = null;
             _numRewardedLoadAttempts += 1;
             if (_numRewardedLoadAttempts < maxFailedLoadAttempts) {
@@ -88,15 +84,12 @@ class _LiveWallpapersPageState extends State<LiveWallpapersPage> {
     // Flutter 3.x: AssetManifest.json ab nahi banta, .bin API use karo
     final List<String> manifestKeys =
         (await AssetManifest.loadFromAssetBundle(rootBundle)).listAssets();
-    log(manifestKeys.toString());
     final imagePaths = manifestKeys
         .where((String key) => key.contains(
             '${widget.bannerModel.assetsCompletePath}/${widget.bannerModel.frameLocationName}/'))
         .toList();
 
     for (int i = 0; i < imagePaths.length; i++) {
-      print("Before Controller in");
-      print("Image path = " + imagePaths[i]);
 
       testVideoController = VideoPlayerController.asset(imagePaths[i])
         ..addListener(() => setState(() {}))
@@ -107,7 +100,6 @@ class _LiveWallpapersPageState extends State<LiveWallpapersPage> {
 
       // nextVidControllerIndex++;
 
-      print("After Controller in");
       staticWallpapersDetails.add(ImgDetails(
           path: imagePaths[i],
           category: 'assets',
@@ -133,8 +125,6 @@ class _LiveWallpapersPageState extends State<LiveWallpapersPage> {
         videoPlayerController.add(testVideoController);
         // nextVidControllerIndex++;
 
-        print("foreash");
-        print(element.path);
         staticWallpapersDetails.add(ImgDetails(
             path: element.path,
             category: 'local',
@@ -149,8 +139,6 @@ class _LiveWallpapersPageState extends State<LiveWallpapersPage> {
   }
 
   void loadStaticWallpapersFromCloud() async {
-    print("Cloud reference name = " + widget.bannerModel.cloudReferenceName);
-    print("Frame location name = " + widget.bannerModel.frameLocationName);
     localStaticWallpaperCount = staticWallpapersDetails.length;
 
     final _firestorage = FirebaseStorage.instance;
@@ -163,7 +151,6 @@ class _LiveWallpapersPageState extends State<LiveWallpapersPage> {
       String url = await ref.getDownloadURL();
       bool isFrameFoundLocally = false;
 
-      print(url);
 
       for (int i = 0; i < localStaticWallpaperCount; i++) {
         if (url.contains(staticWallpapersDetails[i].frameName)) {
@@ -259,9 +246,6 @@ class _LiveWallpapersPageState extends State<LiveWallpapersPage> {
                       }
 
 
-                      log(liveWallpaperDetail.frameName);
-                      log(liveWallpaperDetail.category);
-                      log(path);
 
                       setLiveWallpaper(path);
 
@@ -423,28 +407,21 @@ class _LiveWallpapersPageState extends State<LiveWallpapersPage> {
   }
   void _showRewardedAd() {
     if (_rewardedAd == null) {
-      print('Warning: attempt to show rewarded before loaded.');
       return;
     }
     _rewardedAd!.fullScreenContentCallback = FullScreenContentCallback(
 
       onAdShowedFullScreenContent: (RewardedAd ad) {
-        print('ad onAdShowedFullScreenContent.');
-        log("1");
       },
 
       onAdDismissedFullScreenContent: (RewardedAd ad) {
-        print('$ad onAdDismissedFullScreenContent.');
         ad.dispose();
         _createRewardedAd();
-        log("2");
       },
 
       onAdFailedToShowFullScreenContent: (RewardedAd ad, AdError error) {
-        print('$ad onAdFailedToShowFullScreenContent: $error');
         ad.dispose();
         _createRewardedAd();
-        log("3");
       },
 
     );
@@ -452,7 +429,6 @@ class _LiveWallpapersPageState extends State<LiveWallpapersPage> {
     _rewardedAd!.setImmersiveMode(true);
     _rewardedAd!.show(
         onUserEarnedReward: (AdWithoutView ad, RewardItem reward) {
-          print('$ad with reward $RewardItem(${reward.amount}, ${reward.type})');
         });
     _rewardedAd = null;
   }
@@ -462,12 +438,9 @@ class _LiveWallpapersPageState extends State<LiveWallpapersPage> {
     if(index%2==1){
       _showRewardedAd();
 
-      print(widget.bannerModel.frameLocationName);
-      print(widget.bannerModel.cloudReferenceName);
       String namePrefix = widget.bannerModel.cloudReferenceName +
           "%2F" +
           widget.bannerModel.frameLocationName;
-      print("Location prefix name = " + namePrefix);
       setState(() {
         isDownloading[index] = true;
       });
@@ -491,12 +464,9 @@ class _LiveWallpapersPageState extends State<LiveWallpapersPage> {
     }
 
     else{
-      print(widget.bannerModel.frameLocationName);
-      print(widget.bannerModel.cloudReferenceName);
       String namePrefix = widget.bannerModel.cloudReferenceName +
           "%2F" +
           widget.bannerModel.frameLocationName;
-      print("Location prefix name = " + namePrefix);
       setState(() {
         isDownloading[index] = true;
       });
@@ -534,7 +504,6 @@ class _LiveWallpapersPageState extends State<LiveWallpapersPage> {
     } on PlatformException {
       result = 'Failed to get wallpaper.';
     }
-    print("Result = "+result);
   }
 
 

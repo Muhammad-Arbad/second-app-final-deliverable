@@ -1,5 +1,3 @@
-import 'dart:convert';
-import 'dart:developer';
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:device_info_plus/device_info_plus.dart';
@@ -78,38 +76,23 @@ class _SingleBgChangeState extends State<SingleBgChange> {
   void initState() {
     // TODO: implement initState
 
-    log("I AM HERE");
     super.initState();
 
     _calculateImageDimension().then((size) {
       heightOgImge = size.height;
       widthOgImge = size.width;
 
-      log(heightOgImge.toString());
 
       final scaledHeight =
           heightOgImge! * (MediaQuery.of(context).size.width / widthOgImge!);
-      log(scaledHeight.toString());
       final aspectRatio = MediaQuery.of(context).size.width / scaledHeight;
-      print('Image aspect ratio: $aspectRatio');
-      print('Image Height: $heightOgImge');
-      print('height of decreased image = : ' +
-          (heightOgImge! * aspectRatio).toString());
       // heightOgImge = heightOgImge! * aspectRatio;
 
       // setState(() {
       //
       // });
 
-      log("Media Query width");
-      log(MediaQuery.of(context).size.width.toString());
-      log(MediaQuery.of(context).size.height.toString());
-      log((heightOgImge! - (widthOgImge! - MediaQuery.of(context).size.width))
-          .toString());
 
-      log(size.height.toString());
-      log(size.width.toString());
-      print("size = ${size}");
       setState(() {
         heightOgImge = scaledHeight;
         isLoading = false;
@@ -669,10 +652,8 @@ class _SingleBgChangeState extends State<SingleBgChange> {
       final String dir = (await getApplicationDocumentsDirectory()).path;
       final String fullPath =
           '$dir/' + widget.frameCategoryName + '${DateTime.now()}.jpg';
-      print(dir);
       File capturedFile = File(fullPath);
       await capturedFile.writeAsBytes(pngBytes);
-      print("Captured Path" + capturedFile.path);
 
       // gallery_saver band ho chuka — ab gal (fail pe exception deta hai)
       await Gal.putImage(capturedFile.path, album: widget.frameCategoryName)
@@ -803,19 +784,13 @@ class _SingleBgChangeState extends State<SingleBgChange> {
           widget.imageDetal = frameName;
 
           _calculateImageDimension().then((size) {
-            log("_calculateImageDimension calling");
-            log(size.height.toString());
-            log(size.width.toString());
             heightOgImge = size.height;
             widthOgImge = size.width;
 
-            log(heightOgImge.toString());
 
             final scaledHeight = heightOgImge! *
                 (MediaQuery.of(context).size.width / widthOgImge!);
-            log(scaledHeight.toString());
 
-            log("setStste calling");
 
             heightOgImge = scaledHeight;
 
@@ -922,7 +897,6 @@ class _FramesGridState extends State<FramesGrid> {
         adLoadCallback: InterstitialAdLoadCallback(
             onAdLoaded: (ad) {
               isInterstitialLoaded = true;
-              print("Ad Loaded");
 
               interstitialAd = ad;
             },
@@ -931,17 +905,14 @@ class _FramesGridState extends State<FramesGrid> {
 
   void showInterstitialAd() {
     interstitialAd!.fullScreenContentCallback = FullScreenContentCallback(
-      onAdShowedFullScreenContent: (InterstitialAd ad) =>
-          print('%ad onAdShowedFullScreenContent.'),
+      onAdShowedFullScreenContent: (InterstitialAd ad) {},
       onAdDismissedFullScreenContent: (InterstitialAd ad) {
-        print('$ad onAdDismissedFullScreenContent.');
         ad.dispose();
       },
       onAdFailedToShowFullScreenContent: (InterstitialAd ad, AdError error) {
-        print('$ad onAdFailedToShowFullScreenContent: $error');
         ad.dispose();
       },
-      onAdImpression: (InterstitialAd ad) => print('$ad impression occurred.'),
+      onAdImpression: (InterstitialAd ad) {},
     );
     interstitialAd!.show();
   }
@@ -968,17 +939,13 @@ class _FramesGridState extends State<FramesGrid> {
             if (isInterstitialLoaded == true) {
               interstitialAd!.fullScreenContentCallback =
                   FullScreenContentCallback(
-                      onAdShowedFullScreenContent: (InterstitialAd ad) =>
-                          print('%ad onAdShowedFullScreenContent.'),
+                      onAdShowedFullScreenContent: (InterstitialAd ad) {},
                       onAdDismissedFullScreenContent:
                           (InterstitialAd ad) async {
-                        print('$ad Ad has been Dismissed');
-                        print("INDEX VALUE :: $index");
                         // downloadSingleFrame(
                         //     index, imageNames);
                         widget.changeFrame(
                             await downloadFrame(imageDetail.frameName, index));
-                        print('$ad onAdDismissedFullScreenContent.');
                         _createInterstitialAd();
                         // Navigator.pop(context);
 
@@ -986,7 +953,6 @@ class _FramesGridState extends State<FramesGrid> {
                       },
                       onAdFailedToShowFullScreenContent:
                           (InterstitialAd ad, AdError error) {
-                        print('$ad onAdFailedToShowFullScreenContent: $error');
                         ad.dispose();
                       },
                       onAdImpression: (InterstitialAd ad) {

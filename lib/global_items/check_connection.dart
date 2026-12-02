@@ -48,8 +48,6 @@ class CheckConnection{
 
     });
 
-    print("Inside connection class");
-    print(isConnected);
 
     return isConnected;
   }

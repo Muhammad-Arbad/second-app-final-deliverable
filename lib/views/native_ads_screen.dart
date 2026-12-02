@@ -60,17 +60,15 @@ class _NativeTemplateExampleExampleState extends State<NativeTemplateExample> {
       request: AdRequest(),
       listener: NativeAdListener(
         onAdLoaded: (Ad ad) {
-          print('$NativeAd loaded.');
           setState(() {
             _nativeAdIsLoaded = true;
           });
         },
         onAdFailedToLoad: (Ad ad, LoadAdError error) {
-          print('$NativeAd failedToLoad: $error');
           ad.dispose();
         },
-        onAdOpened: (Ad ad) => print('$NativeAd onAdOpened.'),
-        onAdClosed: (Ad ad) => print('$NativeAd onAdClosed.'),
+        onAdOpened: (Ad ad) {},
+        onAdClosed: (Ad ad) {},
       ),
 
       factoryId: '',

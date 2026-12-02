@@ -35,14 +35,12 @@ class AppOpenAdManager {
       adLoadCallback: AppOpenAdLoadCallback(onAdLoaded: (ad) {
         //  _appOpenLoadTime = DateTime.now();
         _appOpenAd = ad;
-        print("Ad Loaded $_appOpenAd");
         _appOpenAd!.fullScreenContentCallback = FullScreenContentCallback(
           // onAdShowedFullScreenContent: (ad) {
           //   _isShowingAd = true;
           //   print("$ad onAdShowedFullScreenContent");
           // },
           onAdFailedToShowFullScreenContent: (ad, error) {
-            print("$ad onAdFailedToShowFullScreenContent : $error");
             _isShowingAd = false;
             ad.dispose();
             _appOpenAd = null;
@@ -50,7 +48,6 @@ class AppOpenAdManager {
                 context, MaterialPageRoute(builder: (context) => HomePage()));
           },
           onAdDismissedFullScreenContent: (ad) async {
-            print('$ad onAdDismissedFullScreenContent');
             _isShowingAd = false;
             ad.dispose();
             _appOpenAd = null;
@@ -68,7 +65,6 @@ class AppOpenAdManager {
 
         Navigator.pushReplacement(
             context, MaterialPageRoute(builder: (context) => HomePage()));
-        print("AppOpeAd Failed to Load : $error");
       }),
     );
     return _appOpenAd;
@@ -83,12 +79,10 @@ class AppOpenAdManager {
 
   void showAdIfAvailable() {
     if (!isAdAvailable) {
-      print("Tried to show ad when not available.");
       loadAd();
       return;
     }
     if (_isShowingAd) {
-      print('Tried to show ad while already showing an ad.');
       return;
     }
     // if (DateTime.now().subtract(maxCacheDuration).isAfter(_appOpenLoadTime!)) {
